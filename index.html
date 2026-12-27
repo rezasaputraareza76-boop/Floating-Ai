@@ -3,120 +3,184 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Floating AI Premium</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#10091c">
+<title>FLOATING AI PREMIUM V4</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;color:white;font-family:Arial,sans-serif;
- background:radial-gradient(ellipse at 15% 10%,#39146b,transparent 45%),
- radial-gradient(ellipse at 90% 80%,#21105b,transparent 45%),
- linear-gradient(135deg,#070711,#100b20,#080811);
- min-height:100vh;overflow-x:hidden
+html,body{
+ margin:0;width:100%;height:100%;
+ overflow:hidden;color:#fff;
+ font-family:Arial,sans-serif;
+ background:#090711;
 }
 button,input{font:inherit}
 button{cursor:pointer}
+:root{--purple:#a855f7;--glass:#191225;--border:#7842a4}
+
+/* BACKGROUND */
+body:before{
+ content:"";position:fixed;inset:-40%;
+ background:
+ radial-gradient(circle at 30% 30%,#65249b55,transparent 35%),
+ radial-gradient(circle at 75% 70%,#4022a755,transparent 35%);
+ filter:blur(30px);animation:glow 12s infinite alternate;
+ pointer-events:none;
+}
+@keyframes glow{
+ from{transform:translate(-3%,-2%)}
+ to{transform:translate(4%,3%)}
+}
+
+/* INTRO */
 #intro{
- position:fixed;inset:0;z-index:99;
- background:radial-gradient(circle,#32105b,#080711 70%);
- display:flex;flex-direction:column;align-items:center;
- justify-content:center;text-align:center
+ position:fixed;inset:0;z-index:100;
+ background:radial-gradient(circle,#351451,#090711 75%);
+ display:flex;flex-direction:column;
+ justify-content:center;align-items:center;
 }
 .logo{
- font-size:42px;font-weight:900;letter-spacing:3px;
- color:#c9a4ff;text-shadow:0 0 25px #a34cff;
- animation:pulse 1.5s infinite
+ font-size:36px;font-weight:900;
+ letter-spacing:3px;color:#e2c1ff;
+ text-shadow:0 0 30px #b45aff;
+ animation:pulse 1.4s infinite;
 }
-.loader{width:190px;height:5px;background:#29203c;
- border-radius:20px;margin:25px;overflow:hidden}
-.loader div{height:100%;width:0;background:#b66aff;
- animation:load 10s linear forwards}
-@keyframes load{to{width:100%}}
-@keyframes pulse{50%{transform:scale(1.07);opacity:.7}}
-#app{display:none}
+@keyframes pulse{50%{transform:scale(1.08);opacity:.7}}
+.loader{
+ width:200px;height:5px;border-radius:20px;
+ background:#33223e;margin:25px;overflow:hidden;
+}
+.loader div{
+ height:100%;width:0;background:#c084fc;
+ animation:loading 5s linear forwards;
+}
+@keyframes loading{to{width:100%}}
+
+/* APP */
+#app{
+ display:none;position:relative;
+ width:100%;height:100dvh;
+ flex-direction:column;
+}
 header{
- height:75px;padding:0 17px;display:flex;
- align-items:center;justify-content:space-between;
- background:#100d1dcc;border-bottom:1px solid #7041a455;
- position:sticky;top:0;z-index:5;backdrop-filter:blur(15px)
+ height:65px;flex-shrink:0;
+ display:flex;align-items:center;
+ justify-content:space-between;
+ padding:0 14px;
+ background:#100b1beF;
+ border-bottom:1px solid #8c50ad55;
+ backdrop-filter:blur(15px);
+ position:relative;z-index:5;
 }
-.headbtn{
- background:#25183a;color:white;border:1px solid #7041a4;
- border-radius:12px;padding:11px 14px;font-size:19px
+.brand{font-size:15px;font-weight:bold;color:#ddbaff;letter-spacing:1px}
+.iconbtn{
+ background:#261833;border:1px solid var(--border);
+ color:white;border-radius:12px;
+ padding:9px 14px;font-size:20px;
 }
-.brand{font-weight:bold;color:#d5b4ff;letter-spacing:1px}
 .avatar{
  width:40px;height:40px;border-radius:50%;
- background:linear-gradient(135deg,#bd73ff,#5123a0);
- display:grid;place-items:center;font-weight:bold;
- border:2px solid #d5a8ff
+ display:grid;place-items:center;
+ background:linear-gradient(135deg,#d58aff,#6325a3);
+ border:2px solid #e0b6ff;font-weight:bold;
 }
-.menu{
- display:none;position:absolute;left:15px;top:65px;
- background:#191226;border:1px solid #7041a4;
- padding:10px;border-radius:15px;width:190px
+.menu,.profilemenu{
+ display:none;position:absolute;top:60px;
+ background:#1c1428;border:1px solid var(--border);
+ border-radius:14px;padding:9px;
+ box-shadow:0 10px 30px #0009;
 }
-.menu button{
+.menu{left:12px;width:190px}
+.profilemenu{right:12px;width:210px}
+.menu button,.profilemenu button{
  display:block;width:100%;padding:13px;
- text-align:left;background:transparent;color:white;
- border:0;border-radius:8px
+ color:white;background:transparent;
+ border:0;text-align:left;border-radius:9px;
 }
-.menu button:hover{background:#392052}
-.profile-menu{
- display:none;position:absolute;right:15px;top:65px;
- background:#191226;border:1px solid #7041a4;
- border-radius:15px;padding:16px;width:220px
+.menu button:hover,.profilemenu button:hover{background:#38234c}
+
+/* CONTENT */
+main{
+ flex:1;min-height:0;width:100%;
+ display:flex;flex-direction:column;
+ padding:10px;gap:8px;
 }
-main{max-width:850px;margin:auto;padding:25px 16px}
-.welcome{text-align:center;margin:30px 0}
-.welcome h1{font-size:30px;color:#d8b9ff}
-.welcome p{color:#b7a8ca}
+.welcome{text-align:center;flex-shrink:0}
+.welcome h2{font-size:20px;color:#d9b5ff;margin:5px}
+.welcome p{font-size:12px;color:#a99bb9;margin:4px}
 .panel{
- background:#171225bb;border:1px solid #7441a455;
- border-radius:20px;padding:20px;
- box-shadow:0 10px 40px #0007;backdrop-filter:blur(12px)
+ flex:1;min-height:0;width:100%;
+ display:flex;flex-direction:column;
+ background:#171121dd;
+ border:1px solid #7745a455;
+ border-radius:18px;padding:10px;
+ box-shadow:0 8px 30px #0007;
+ backdrop-filter:blur(15px);
 }
 .chat{
- height:390px;overflow-y:auto;display:flex;
- flex-direction:column;gap:14px;padding:8px
+ flex:1;min-height:0;overflow-y:auto;
+ display:flex;flex-direction:column;
+ gap:12px;padding:6px;
+ scrollbar-width:thin;
+ scrollbar-color:#7941a0 transparent;
 }
-.msg{padding:13px 16px;border-radius:15px;
- max-width:85%;line-height:1.5;white-space:pre-wrap}
-.ai{background:#291b3c;align-self:flex-start}
-.user{background:#6533a0;align-self:flex-end}
-.inputarea{display:flex;gap:9px;margin-top:15px}
+.msg{
+ max-width:88%;padding:13px 15px;
+ border-radius:15px;line-height:1.55;
+ white-space:pre-wrap;overflow-wrap:anywhere;
+ font-size:14px;
+}
+.ai{background:#30203f;align-self:flex-start}
+.user{background:linear-gradient(135deg,#7139a6,#492078);align-self:flex-end}
+.status{
+ flex-shrink:0;height:27px;padding:6px;
+ color:#c9a6ed;font-size:12px;
+}
+.inputarea{
+ flex-shrink:0;display:flex;gap:8px;
+ padding-bottom:env(safe-area-inset-bottom);
+}
 .inputarea input{
- flex:1;min-width:0;background:#0e0a17;color:white;
- border:1px solid #69408d;border-radius:13px;
- padding:14px;outline:none
+ flex:1;min-width:0;padding:14px;
+ color:white;background:#0d0915;
+ border:1px solid #75499b;border-radius:13px;
+ outline:none;
 }
 .send{
- background:linear-gradient(135deg,#9e4dff,#5425a0);
- border:0;color:white;border-radius:13px;padding:0 20px
+ padding:0 19px;border:0;border-radius:13px;
+ color:white;font-size:20px;
+ background:linear-gradient(135deg,#bd65ff,#6027a7);
 }
-.small{color:#a99ab9;text-align:center;font-size:12px;margin-top:20px}
+.send:disabled{opacity:.5}
+.footer{
+ flex-shrink:0;text-align:center;
+ color:#897b99;font-size:10px;padding:4px;
+}
+
+/* MODALS */
 .modal{
- display:none;position:fixed;inset:0;z-index:20;
- background:#000b;align-items:center;justify-content:center;padding:20px
+ display:none;position:fixed;inset:0;z-index:30;
+ background:#000b;align-items:center;
+ justify-content:center;padding:20px;
 }
 .modalbox{
- width:100%;max-width:350px;padding:25px;
- border-radius:20px;background:#191226;
- border:1px solid #9c58d9;text-align:center
+ width:100%;max-width:340px;
+ padding:24px;border-radius:20px;
+ text-align:center;background:#1b1427;
+ border:1px solid #9253bf;
 }
 .modalbox input{
  width:100%;padding:13px;margin:8px 0;
- border-radius:10px;border:1px solid #76509b;
- background:#0e0a17;color:white
+ background:#0d0915;color:white;
+ border:1px solid #704594;border-radius:10px;
 }
 .action{
- width:100%;padding:13px;border:0;border-radius:11px;
- background:linear-gradient(135deg,#a44cff,#5724a5);
- color:white;margin-top:10px
+ width:100%;padding:13px;margin-top:9px;
+ border:0;border-radius:11px;color:white;
+ background:linear-gradient(135deg,#b65aff,#6328ad);
 }
-@media(max-width:500px){
- .welcome h1{font-size:25px}
- .chat{height:55vh}
+@media(min-width:700px){
+ main{max-width:1000px;margin:auto}
 }
 </style>
 </head>
@@ -124,148 +188,201 @@ main{max-width:850px;margin:auto;padding:25px 16px}
 
 <div id="intro">
  <div class="logo">✦ FLOATING AI</div>
- <p>YOUR PREMIUM AI ASSISTANT</p>
+ <p>PREMIUM INTELLIGENCE</p>
  <div class="loader"><div></div></div>
- <span id="count">Loading 0%</span>
+ <span style="font-size:12px;color:#c5a4e3">Loading experience...</span>
 </div>
 
 <div id="app">
 <header>
- <div style="position:relative">
-  <button class="headbtn" onclick="toggleMenu()">⋮</button>
+ <div>
+  <button class="iconbtn" onclick="toggleMenu()">⋮</button>
   <div class="menu" id="menu">
    <button onclick="newChat()">✦ Chat Baru</button>
    <button onclick="showProfile()">👤 Profil Saya</button>
    <button onclick="showLogin()">🔐 Login</button>
-   <button onclick="alert('Floating AI Premium V2')">⚙ Pengaturan</button>
+   <button onclick="about()">ℹ Tentang</button>
   </div>
  </div>
  <div class="brand">✦ FLOATING AI</div>
- <button onclick="showProfile()" style="background:none;border:0">
+ <button onclick="showProfile()" style="border:0;background:none">
   <div class="avatar" id="headAvatar">?</div>
  </button>
 </header>
 
 <main>
  <section class="welcome">
-  <h1>Halo, Selamat Datang ✨</h1>
-  <p>Asisten AI modern untuk menemani aktivitasmu.</p>
+  <h2>Halo, Selamat Datang ✨</h2>
+  <p>Ask anything. Explore everything.</p>
  </section>
 
  <section class="panel">
-  <div id="chat" class="chat">
-   <div class="msg ai">Halo! 👋 Saya Floating AI. Ada yang bisa saya bantu hari ini?</div>
+  <div class="chat" id="chat">
+   <div class="msg ai">Halo! 👋 Saya Floating AI. Saya siap membantu kamu. Apa yang ingin kamu tanyakan?</div>
   </div>
+  <div class="status" id="status">● AI siap membantu</div>
   <div class="inputarea">
-   <input id="message" placeholder="Tulis pesan kamu..."
+   <input id="message" placeholder="Tulis pertanyaan kamu..."
     onkeydown="if(event.key==='Enter')sendMessage()">
-   <button class="send" onclick="sendMessage()">➤</button>
+   <button class="send" id="send" onclick="sendMessage()">➤</button>
   </div>
  </section>
- <div class="small">FLOATING AI PREMIUM V2 • DARK EDITION</div>
+ <div class="footer">FLOATING AI PREMIUM V4 • GEMINI AI</div>
 </main>
 </div>
 
 <div class="modal" id="loginModal">
  <div class="modalbox">
-  <h2>🔐 Login Akun</h2>
-  <p>Masuk ke Floating AI</p>
+  <h2>🔐 Login Floating AI</h2>
   <input id="username" placeholder="Nama pengguna">
   <input id="password" type="password" placeholder="Password">
   <button class="action" onclick="login()">MASUK</button>
-  <button class="action" onclick="closeModal()" style="background:#332744">BATAL</button>
+  <button class="action" onclick="closeModal()" style="background:#382544">BATAL</button>
  </div>
 </div>
 
 <div class="modal" id="profileModal">
  <div class="modalbox">
-  <div class="avatar" id="profileAvatar" style="margin:auto;width:70px;height:70px;font-size:25px">?</div>
+  <div class="avatar" id="profileAvatar"
+   style="margin:auto;width:70px;height:70px;font-size:24px">?</div>
   <h2 id="profileName">Pengunjung</h2>
   <p id="profileStatus">Belum login</p>
   <button class="action" onclick="showLogin()">Login / Ganti Akun</button>
   <button class="action" onclick="logout()" style="background:#a52b51">Logout</button>
-  <button class="action" onclick="closeModal()" style="background:#332744">TUTUP</button>
+  <button class="action" onclick="closeModal()" style="background:#382544">TUTUP</button>
  </div>
 </div>
 
 <script>
-const $=id=>document.getElementById(id);
-let account=localStorage.getItem("floatingUser");
+// GANTI URL INI DENGAN URL WORKER CLOUDFLARE KAMU
+const API_URL="MASUKKAN_URL_WORKER_KAMU";
 
-let progress=0;
-const timer=setInterval(()=>{
- progress++;
- $("count").textContent="Loading "+progress*10+"%";
- if(progress>=10){
-  clearInterval(timer);
-  $("intro").style.display="none";
-  $("app").style.display="block";
-  updateProfile();
- }
-},500);
+let account=localStorage.getItem("floatingUser");
+let busy=false;
+
+// INTRO 5 DETIK
+setTimeout(()=>{
+ document.getElementById("intro").style.display="none";
+ document.getElementById("app").style.display="flex";
+ updateProfile();
+},5000);
 
 function toggleMenu(){
- $("menu").style.display=$("menu").style.display==="block"?"none":"block";
+ let m=document.getElementById("menu");
+ m.style.display=m.style.display==="block"?"none":"block";
 }
 function closeModal(){
- $("loginModal").style.display="none";
- $("profileModal").style.display="none";
+ document.getElementById("loginModal").style.display="none";
+ document.getElementById("profileModal").style.display="none";
 }
 function showLogin(){
+ document.getElementById("menu").style.display="none";
  closeModal();
- $("menu").style.display="none";
- $("loginModal").style.display="flex";
+ document.getElementById("loginModal").style.display="flex";
 }
 function showProfile(){
- $("menu").style.display="none";
+ document.getElementById("menu").style.display="none";
  updateProfile();
- $("profileModal").style.display="flex";
+ document.getElementById("profileModal").style.display="flex";
 }
 function login(){
- let name=$("username").value.trim();
- let pass=$("password").value;
- if(!name||!pass){alert("Isi nama dan password!");return}
+ let name=document.getElementById("username").value.trim();
+ let pass=document.getElementById("password").value;
+ if(!name||!pass){alert("Lengkapi nama dan password!");return}
  account=name;
  localStorage.setItem("floatingUser",name);
- $("password").value="";
- closeModal();
- updateProfile();
+ document.getElementById("password").value="";
+ closeModal();updateProfile();
  alert("Login demo berhasil!");
 }
 function logout(){
  account=null;
  localStorage.removeItem("floatingUser");
- closeModal();
- updateProfile();
+ closeModal();updateProfile();
 }
 function updateProfile(){
  let name=account||"Pengunjung";
- $("headAvatar").textContent=account?name[0].toUpperCase():"?";
- $("profileAvatar").textContent=account?name[0].toUpperCase():"?";
- $("profileName").textContent=name;
- $("profileStatus").textContent=account?"Akun demo aktif":"Belum login";
+ document.getElementById("headAvatar").textContent=account?name[0].toUpperCase():"?";
+ document.getElementById("profileAvatar").textContent=account?name[0].toUpperCase():"?";
+ document.getElementById("profileName").textContent=name;
+ document.getElementById("profileStatus").textContent=account?"Akun demo aktif":"Belum login";
 }
 function addMessage(text,type){
  let el=document.createElement("div");
  el.className="msg "+type;
  el.textContent=text;
- $("chat").appendChild(el);
- $("chat").scrollTop=$("chat").scrollHeight;
+ let chat=document.getElementById("chat");
+ chat.appendChild(el);
+ chat.scrollTop=chat.scrollHeight;
 }
-function sendMessage(){
- let input=$("message");
- let text=input.value.trim();
- if(!text)return;
- addMessage(text,"user");
+function wait(ms){return new Promise(resolve=>setTimeout(resolve,ms))}
+
+// COBA ULANG SAAT LIMIT SEMENTARA
+async function askAI(message){
+ for(let attempt=0;attempt<3;attempt++){
+  const response=await fetch(API_URL,{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({message})
+  });
+  let data={};
+  try{data=await response.json()}catch(e){}
+
+  if((response.status===429||response.status===503)&&attempt<2){
+   for(let s=5;s>0;s--){
+    document.getElementById("status").textContent=
+     "Limit sementara. Mencoba lagi "+s+" detik...";
+    await wait(1000);
+   }
+   continue;
+  }
+  if(!response.ok){
+   throw new Error(data.error||"Server AI mengalami kesalahan");
+  }
+  return data.reply||"AI belum memberikan jawaban.";
+ }
+ throw new Error("Batas penggunaan masih aktif. Coba lagi nanti.");
+}
+
+async function sendMessage(){
+ if(busy)return;
+ let input=document.getElementById("message");
+ let message=input.value.trim();
+ if(!message)return;
+
+ if(!API_URL.startsWith("https://")||
+    API_URL==="MASUKKAN_URL_WORKER_KAMU"){
+  alert("URL Cloudflare Worker belum dipasang!");
+  return;
+ }
+
+ busy=true;
+ document.getElementById("send").disabled=true;
+ addMessage(message,"user");
  input.value="";
- setTimeout(()=>{
-  addMessage("Pesan kamu sudah diterima! Untuk mendapatkan jawaban AI sungguhan, Floating AI perlu dihubungkan ke API AI melalui backend yang aman.","ai");
- },500);
+ document.getElementById("status").textContent="● Floating AI sedang berpikir...";
+
+ try{
+  let reply=await askAI(message);
+  addMessage(reply,"ai");
+  document.getElementById("status").textContent="● AI siap membantu";
+ }catch(error){
+  addMessage("Maaf: "+error.message,"ai");
+  document.getElementById("status").textContent="● AI mengalami kendala";
+ }finally{
+  busy=false;
+  document.getElementById("send").disabled=false;
+  input.focus();
+ }
 }
 function newChat(){
- $("chat").innerHTML="";
- addMessage("Halo! ✨ Apa yang ingin kamu tanyakan?","ai");
- $("menu").style.display="none";
+ document.getElementById("chat").innerHTML="";
+ addMessage("Halo! ✨ Selamat datang kembali. Apa yang ingin kamu tanyakan?","ai");
+ document.getElementById("menu").style.display="none";
+}
+function about(){
+ document.getElementById("menu").style.display="none";
+ alert("FLOATING AI PREMIUM V4\nYour modern AI assistant.");
 }
 updateProfile();
 </script>
